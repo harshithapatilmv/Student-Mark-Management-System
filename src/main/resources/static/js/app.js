@@ -17,12 +17,10 @@ async function api(path='',options={}){
 }
 function renderTable(rows){
  $('rows').replaceChildren();
- if(!rows.length){const tr=$('rows').insertRow();const td=tr.insertCell();td.colSpan=8;td.textContent='No records found.';return;}
+ if(!rows.length){const tr=$('rows').insertRow();const td=tr.insertCell();td.colSpan=6;td.textContent='No records found.';return;}
  for(const r of rows){
  const tr=$('rows').insertRow();
- for(const value of [r.studentId,r.studentName,r.subject,r.marks,r.examDate])tr.insertCell().textContent=value;
- const gradeBadge=document.createElement('span');gradeBadge.className='grade-pill';gradeBadge.textContent=grade(r.marks);tr.insertCell().append(gradeBadge);
- const badge=document.createElement('span');badge.className='badge '+(r.marks>=40?'text-bg-success':'text-bg-danger');badge.textContent=r.marks>=40?'Pass':'Fail';tr.insertCell().append(badge);
+ for(const value of [r.usn,r.studentName,r.subject,r.marks,r.examDate])tr.insertCell().textContent=value;
  const actions=tr.insertCell();
  for(const [label,style,fn] of [['View','outline-secondary',()=>details(r.studentId)],['Edit','outline-primary',()=>edit(r.studentId)],['Delete','outline-danger',()=>remove(r.studentId)]]){
  const b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-'+style+' me-2';b.textContent=label;b.addEventListener('click',fn);actions.append(b);}
@@ -35,16 +33,18 @@ async function load(path=activePath,label=activeLabel){
 }
 function openEditor(r={}){
  $('markForm').reset();clearAlert('formError');
- $('studentId').value=r.studentId??'';$('studentName').value=r.studentName??'';$('subject').value=r.subject??'';$('marks').value=r.marks??'';$('examDate').value=r.examDate??$('examDate').max;
+ $('studentId').value=r.studentId??'';$('usn').value=r.usn??'';$('studentName').value=r.studentName??'';if(r.subject && !Array.from($('subject').options).some(o=>o.value===r.subject)) $('subject').add(new Option(r.subject,r.subject));$('subject').value=r.subject??'';$('marks').value=r.marks??'';$('examDate').value=r.examDate??$('examDate').max;
  $('editorTitle').textContent=r.studentId?'Edit record':'Add record';modal.show();
 }
 async function edit(id){try{openEditor(await api('/'+id));}catch(e){alertBox(e.message,'danger');}}
 async function remove(id){if(!confirm('Delete record #'+id+'?'))return;try{await api('/'+id,{method:'DELETE'});alertBox('Record deleted.');await load();}catch(e){alertBox(e.message,'danger');}}
+$('studentName').addEventListener('input', e=>{e.target.value=e.target.value.replace(/[^A-Za-z ]/g,'');});
+$('usn').addEventListener('input', e=>{e.target.value=e.target.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();});
 $('add').addEventListener('click',()=>openEditor());
 $('markForm').addEventListener('submit',async e=>{
  e.preventDefault();clearAlert('formError');
  const id=$('studentId').value;
- const dto={studentName:$('studentName').value.trim(),subject:$('subject').value.trim(),marks:Number($('marks').value),examDate:$('examDate').value};
+ const dto={usn:$('usn').value.trim().toUpperCase(),studentName:$('studentName').value.trim(),subject:$('subject').value.trim(),marks:Number($('marks').value),examDate:$('examDate').value};
  if(!dto.studentName||!dto.subject||!Number.isInteger(dto.marks)||dto.marks<0||dto.marks>100||!dto.examDate||dto.examDate>$('examDate').max){alertBox('Enter valid name, subject, marks and exam date.','danger','formError');return;}
  $('save').disabled=true;
  try{await api(id?'/'+id:'',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dto)});modal.hide();alertBox(id?'Record updated.':'Record added.');await load('','All records');}
@@ -71,7 +71,7 @@ function bars(id,items){
 function render(rows){reportRows=rows;page=1;refresh();}
 function refresh(){
  const q=$('search').value.trim().toLowerCase();
- visibleRows=reportRows.filter(r=>[r.studentId,r.studentName,r.subject].some(v=>String(v).toLowerCase().includes(q)));
+ visibleRows=reportRows.filter(r=>[r.usn,r.studentName,r.subject].some(v=>String(v).toLowerCase().includes(q)));
  const g=$('gradeFilter').value, from=$('fromDate').value, to=$('toDate').value;
  visibleRows=visibleRows.filter(r=>(!g||grade(r.marks)===g)&&(!from||r.examDate>=from)&&(!to||r.examDate<=to));
  const sort=$('sort').value;
@@ -99,7 +99,7 @@ $('prev').addEventListener('click',()=>{page--;refresh();});
 $('next').addEventListener('click',()=>{page++;refresh();});
 $('export').addEventListener('click',()=>{
  const quote=v=>{let t=String(v);if(/^[=+@\\-\\t\\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"';};
- const csv=[['ID','Student','Subject','Marks','Exam date'],...visibleRows.map(r=>[r.studentId,r.studentName,r.subject,r.marks,r.examDate])].map(r=>r.map(quote).join(',')).join('\\r\\n');
+ const csv=[['USN','Student Name','Subject Name','Marks','Exam date'],...visibleRows.map(r=>[r.usn,r.studentName,r.subject,r.marks,r.examDate])].map(r=>r.map(quote).join(',')).join('\\r\\n');
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='student-marks-report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $('print').addEventListener('click',()=>{renderTable(visibleRows);window.print();refresh();});
@@ -127,7 +127,7 @@ const detailModal=new bootstrap.Modal($('details'));
 async function details(id){
  try{const r=await api('/'+id);const host=$('detailBody');host.replaceChildren();
  const score=document.createElement('div');score.className='report-score';score.textContent=r.marks+'/100 · '+grade(r.marks);host.append(score);
- for(const [k,v] of [['Record ID',r.studentId],['Student',r.studentName],['Subject',r.subject],['Exam date',r.examDate],['Result',r.marks>=40?'Pass':'Fail']]){const line=document.createElement('div');line.className='insight-row';const a=document.createElement('span');a.textContent=k;const b=document.createElement('strong');b.textContent=v;line.append(a,b);host.append(line);}
+ for(const [k,v] of [['USN',r.usn],['Student',r.studentName],['Subject',r.subject],['Exam date',r.examDate],['Result',r.marks>=40?'Pass':'Fail']]){const line=document.createElement('div');line.className='insight-row';const a=document.createElement('span');a.textContent=k;const b=document.createElement('strong');b.textContent=v;line.append(a,b);host.append(line);}
  detailModal.show();}catch(e){alertBox(e.message,'danger');}
 }
 load();

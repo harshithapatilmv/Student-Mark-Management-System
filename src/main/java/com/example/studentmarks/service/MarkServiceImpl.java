@@ -13,11 +13,11 @@ public class MarkServiceImpl implements MarkService {
  private final MarkRepository repo;
  public MarkServiceImpl(MarkRepository repo){this.repo=repo;}
  private StudentMark find(Integer id){return repo.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Record not found"));}
- private StudentMarkDTO dto(StudentMark e){return new StudentMarkDTO(e.studentId,e.studentName,e.subject,e.marks,e.examDate);}
+ private StudentMarkDTO dto(StudentMark e){return new StudentMarkDTO(e.studentId,e.usn,e.studentName,e.subject,e.marks,e.examDate);}
  private List<StudentMarkDTO> map(List<StudentMark> rows){return rows.stream().map(this::dto).toList();}
  private StudentMark fill(StudentMark e,StudentMarkDTO d){
  if(d.marks()==null||d.marks()<0||d.marks()>100||d.subject()==null||d.subject().isBlank()) throw new IllegalArgumentException("Marks must be 0–100 and subject is required");
- e.studentName=d.studentName().trim(); e.subject=d.subject().trim(); e.marks=d.marks(); e.examDate=d.examDate(); return e;}
+ e.usn=d.usn().trim().toUpperCase(java.util.Locale.ROOT); e.studentName=d.studentName().trim(); e.subject=d.subject().trim(); e.marks=d.marks(); e.examDate=d.examDate(); return e;}
  @Transactional public StudentMarkDTO add(StudentMarkDTO d){return dto(repo.save(fill(new StudentMark(),d)));}
  public List<StudentMarkDTO> all(){return map(repo.findAll());}
  public StudentMarkDTO get(Integer id){return dto(find(id));}

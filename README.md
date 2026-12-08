@@ -2,39 +2,44 @@
 
 ## 1. Project Overview
 
-MarkSpace Ultimate is a full-stack Student Marks Management System developed using Spring Boot, Java, MySQL, and modern frontend technologies. The application provides an efficient and user-friendly platform for managing student academic records, performing CRUD operations, generating performance reports, and visualizing academic analytics.
+MarkSpace Ultimate is a full-stack Student Marks Management System developed using Java, Spring Boot, MySQL, HTML, CSS, JavaScript, and Bootstrap.
 
-The system integrates a RESTful backend with an interactive frontend dashboard and a MySQL database to ensure persistent data storage, input validation, and efficient academic record management.
+The application provides an interactive and user-friendly platform for managing student academic records, performing CRUD operations, generating academic reports, and visualizing student performance through an analytics dashboard.
+
+The system integrates RESTful APIs with a responsive frontend and MySQL database to ensure efficient data management, persistent storage, input validation, and reliable academic record processing.
+
+---
 
 ## 2. Project Objectives
 
-- To develop a full-stack web application using Spring Boot.
-- To implement RESTful APIs for student marks management.
-- To perform Create, Read, Update, and Delete (CRUD) operations.
-- To integrate MySQL for persistent database storage.
-- To generate subject-wise, threshold-based, and top-scorer reports.
-- To provide interactive academic performance visualization.
-- To implement client-side and server-side input validation.
-- To maintain proper project documentation and version control using GitHub.
+- Develop a full-stack web application using Spring Boot.
+- Implement RESTful APIs for student marks management.
+- Perform Create, Read, Update, and Delete (CRUD) operations.
+- Integrate MySQL for persistent database storage.
+- Generate threshold-based, subject-wise, and top-scorer reports.
+- Visualize student academic performance through an interactive dashboard.
+- Implement proper input validation and exception handling.
+- Maintain a clean GitHub repository with comprehensive documentation.
+
+---
 
 ## 3. Key Features
 
 ### Student Marks Management
 
 - Add new student marks records.
-- View all student records.
+- View all student academic records.
 - Search and filter student records.
 - Update existing student details and marks.
 - Delete student records.
-- Maintain USN separately from the internal record ID.
-- Store subject, marks, and examination date.
+- Maintain student USN, name, subject, marks, and examination date.
 
-### Report Generation
+### Academic Report Generation
 
 - Threshold-based marks report.
 - Subject-wise performance report.
 - Top scorers report.
-- Individual student marks report card.
+- Individual student report card.
 - Printable academic reports.
 - CSV data export.
 
@@ -48,28 +53,29 @@ The system integrates a RESTful backend with an interactive frontend dashboard a
 - Subject-wise average chart.
 - Grade distribution chart.
 - Monthly performance chart.
-- Top-five leaderboard.
+- Top-five student leaderboard.
 - Academic performance insights.
 
 ### User Interface
 
-- Responsive dashboard.
-- Sidebar navigation.
+- Responsive and interactive dashboard.
 - Light and dark modes.
-- Grade badges.
-- Instant search and sorting.
+- Sidebar navigation.
+- Search and sorting functionality.
 - Pagination.
 - Subject and grade filters.
 - Examination date range filters.
+- Grade indicators.
 
 ### Input Validation
 
-- Student names accept letters and spaces only.
-- Marks must be between 0 and 100.
 - Mandatory fields cannot be left empty.
+- Student names must contain valid characters.
+- Marks must be between 0 and 100.
 - Examination dates cannot be in the future.
-- Subjects can be selected through dropdown menus.
-- Invalid API requests return appropriate error responses.
+- Invalid requests return appropriate error responses.
+
+---
 
 ## 4. Technologies Used
 
@@ -87,64 +93,72 @@ The system integrates a RESTful backend with an interactive frontend dashboard a
 | Bootstrap 5 | Responsive user interface |
 | Maven | Dependency and build management |
 | REST API | Frontend-backend communication |
-| Git and GitHub | Version control and repository management |
-| VS Code | Development environment |
+| Git | Version control |
+| GitHub | Source code hosting and documentation |
+| Visual Studio Code | Development environment |
 | MySQL Workbench | Database administration |
+
+---
 
 ## 5. System Architecture
 
 The application follows a layered architecture to ensure modularity,
-maintainability, and separation of responsibilities.
+maintainability, scalability, and separation of responsibilities.
 
 ```text
-Frontend User Interface
-          |
-          v
-     REST API
-          |
-          v
-   Controller Layer
-          |
-          v
-     Service Layer
-          |
-          v
-   Repository Layer
-          |
-          v
-     MySQL Database
+       Frontend User Interface
+                 |
+                 v
+             REST API
+                 |
+                 v
+          Controller Layer
+                 |
+                 v
+           Service Layer
+                 |
+                 v
+          Repository Layer
+                 |
+                 v
+           MySQL Database
 ```
 
 ### Controller Layer
 
-Handles incoming HTTP requests and returns appropriate responses
-through REST API endpoints.
+Handles incoming HTTP requests and provides REST API endpoints for
+student marks management and report generation.
 
 ### Service Layer
 
-Implements business logic, student marks management, and report
+Implements business logic, CRUD operations, and academic report
 generation.
 
 ### Repository Layer
 
-Performs database operations using Spring Data JPA.
+Performs database operations using Spring Data JPA and Hibernate.
 
 ### Entity Layer
 
-Defines the student marks entity and its corresponding database table.
+Defines the student marks entity and maps it to the corresponding
+MySQL database table.
 
 ### DTO Layer
 
-Transfers data between application layers and supports input validation.
+Transfers data between application layers and supports input
+validation.
 
 ### Exception Handling Layer
 
-Handles invalid requests, validation errors, and missing records.
+Handles invalid requests, validation failures, and nonexistent
+student records.
+
+---
 
 ## 6. Project Folder Structure
 
 ```text
-markspace-ultimate/
+Student-Mark-Management-System/
 |
 |-- src/
 |   |-- main/
@@ -160,10 +174,6 @@ markspace-ultimate/
 |       |
 |       |-- resources/
 |           |-- static/
-|           |   |-- css/
-|           |   |-- js/
-|           |   |-- index.html
-|           |
 |           |-- application.properties
 |
 |-- database/
@@ -179,50 +189,59 @@ markspace-ultimate/
 |-- README.md
 |-- api-tests.http
 |-- VIVA.md
-|-- GITHUB-SUBMISSION.md
 ```
+
+---
 
 ## 7. Software Requirements
 
-Before running the application, install the following software:
+The following software is required to execute the project:
 
 - Java Development Kit (JDK) 17 or above.
 - Apache Maven.
 - MySQL Server 8.
 - MySQL Workbench.
 - Visual Studio Code.
-- Extension Pack for Java in VS Code.
+- Extension Pack for Java.
 - Git.
-- Google Chrome or another modern web browser.
+- Google Chrome or any modern web browser.
 
-Verify Java and Maven installation using:
+Verify the Java and Maven installations using the following commands:
 
 ```bash
 java -version
 mvn -version
 ```
 
+---
+
 ## 8. Installation and Setup
 
-### Step 1: Clone the Repository
+### Step 1: Clone the GitHub Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/markspace-ultimate.git
+git clone https://github.com/harshithapatilmv/Student-Mark-Management-System.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd markspace-ultimate
+cd Student-Mark-Management-System
 ```
 
-Replace YOUR_USERNAME with the actual GitHub username.
+### Step 2: Open the Project
 
-### Step 2: Database Configuration
+Open the project folder in Visual Studio Code.
+
+```bash
+code .
+```
+
+### Step 3: Configure the MySQL Database
 
 Open MySQL Workbench and connect to the local MySQL server.
 
-Execute the database/schema.sql file provided in the project.
+Execute the `database/schema.sql` file provided in the project.
 
 The database and table can also be created using the following SQL
 commands:
@@ -242,15 +261,29 @@ CREATE TABLE IF NOT EXISTS StudentMarks (
 );
 ```
 
-For sample records, execute the database/demo-data.sql file once.
+To insert sample academic records, execute the `database/demo-data.sql`
+file.
 
-For an existing database from the previous project edition, execute
-database/migrate-existing.sql once instead of schema.sql and replace
-temporary USNs with actual USNs.
+For an existing database from an earlier project version, use the
+provided `database/migrate-existing.sql` script where applicable.
 
-## 9. Database Table Structure
+---
 
-### Table Name: StudentMarks
+## 9. Database Design
+
+### Database Name
+
+```text
+student_marks_db
+```
+
+### Table Name
+
+```text
+StudentMarks
+```
+
+### Table Structure
 
 | Column Name | Data Type | Description |
 |-------------|-----------|-------------|
@@ -261,14 +294,21 @@ temporary USNs with actual USNs.
 | Marks | INT | Marks obtained between 0 and 100 |
 | ExamDate | DATE | Date of examination |
 
-StudentID uniquely identifies each marks record. USN represents the
-student's university identification number.
+The StudentID uniquely identifies each academic record, while USN
+represents the student's university identification number.
+
+---
 
 ## 10. Application Configuration
 
 The application.properties file is located at:
 
+```text
 src/main/resources/application.properties
+```
+
+The database connectivity and Spring Boot configuration are defined
+as follows:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/student_marks_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
@@ -283,15 +323,16 @@ spring.jpa.open-in-view=false
 server.port=8080
 ```
 
-Database credentials are configured using environment variables to
-prevent sensitive information from being exposed in the GitHub
-repository.
+Database credentials are managed using environment variables to avoid
+exposing sensitive information in the GitHub repository.
+
+---
 
 ## 11. Running the Application
 
 ### Windows PowerShell
 
-Open the project folder in VS Code and execute:
+Open the terminal in Visual Studio Code and execute:
 
 ```powershell
 $env:DB_USER="root"
@@ -309,16 +350,19 @@ export DB_PASSWORD='YOUR_MYSQL_PASSWORD'
 mvn spring-boot:run
 ```
 
+Replace `YOUR_MYSQL_PASSWORD` with your actual MySQL password.
+
 After the Spring Boot application starts successfully, open the
 following URL in a web browser:
 
+```text
 http://localhost:8080
+```
 
-The frontend is served directly by Spring Boot. A separate Live Server
-is not required.
+The frontend is served directly by Spring Boot. A separate frontend
+server is not required.
 
-Internet connectivity is required for the initial Maven dependency
-download and Bootstrap CDN resources.
+---
 
 ## 12. REST API Documentation
 
@@ -337,15 +381,17 @@ http://localhost:8080/api/v1/marks
 | GET | /api/v1/marks/{studentId} | Retrieve a specific record | 200 OK |
 | PUT | /api/v1/marks/{studentId} | Update an existing record | 200 OK |
 | DELETE | /api/v1/marks/{studentId} | Delete a record | 204 No Content |
-| GET | /api/v1/marks/reports/threshold?minMarks=60 | Retrieve threshold-based report | 200 OK |
-| GET | /api/v1/marks/reports/subject?subject=Java | Retrieve subject-wise report | 200 OK |
+| GET | /api/v1/marks/reports/threshold?minMarks=60 | Generate threshold report | 200 OK |
+| GET | /api/v1/marks/reports/subject?subject=Java | Generate subject-wise report | 200 OK |
 | GET | /api/v1/marks/reports/top?limit=3 | Retrieve top scorers | 200 OK |
 
-## 13. Sample API Requests
+---
 
-### Add Student Marks
+## 13. CRUD Operations and Sample API Requests
 
-Method: POST
+### 13.1 Create Student Record
+
+HTTP Method: POST
 
 Endpoint:
 
@@ -353,11 +399,11 @@ Endpoint:
 http://localhost:8080/api/v1/marks
 ```
 
-Request Body:
+Sample JSON Request:
 
 ```json
 {
-    "usn": "4AL24CS217",
+    "usn": "4AL24CS001",
     "studentName": "Demo Student",
     "subject": "Java",
     "marks": 85,
@@ -365,83 +411,91 @@ Request Body:
 }
 ```
 
-Expected Status: 201 Created
+Expected Response: `201 Created`
 
-### Retrieve All Student Records
+### 13.2 Retrieve All Student Records
 
-Method: GET
+HTTP Method: GET
 
 ```text
 http://localhost:8080/api/v1/marks
 ```
 
-Expected Status: 200 OK
+Expected Response: `200 OK`
 
-### Retrieve a Specific Record
+### 13.3 Retrieve a Specific Student Record
 
-Method: GET
-
-```text
-http://localhost:8080/api/v1/marks/1
-```
-
-Expected Status: 200 OK
-
-### Update Student Marks
-
-Method: PUT
+HTTP Method: GET
 
 ```text
 http://localhost:8080/api/v1/marks/1
 ```
 
-Request Body:
+Expected Response: `200 OK`
+
+### 13.4 Update Student Record
+
+HTTP Method: PUT
+
+```text
+http://localhost:8080/api/v1/marks/1
+```
+
+Sample JSON Request:
 
 ```json
 {
-    "usn": "4AL24CS217",
-    "studentName": "Updated Student",
+    "usn": "4AL24CS001",
+    "studentName": "Demo Student",
     "subject": "Java",
-    "marks": 90,
+    "marks": 95,
     "examDate": "2025-01-10"
 }
 ```
 
-Expected Status: 200 OK
+Expected Response: `200 OK`
 
-### Delete Student Record
+### 13.5 Delete Student Record
 
-Method: DELETE
+HTTP Method: DELETE
 
 ```text
 http://localhost:8080/api/v1/marks/1
 ```
 
-Expected Status: 204 No Content
+Expected Response: `204 No Content`
 
-Replace the sample record ID with an existing StudentID before
-performing retrieval, update, or deletion.
+Replace the sample StudentID with an existing record ID before
+performing retrieval, update, or deletion operations.
 
-## 14. Report Generation
+---
 
-### Threshold-Based Report
+## 14. Academic Report Generation
 
-Retrieves student marks records satisfying the specified minimum marks.
+### 14.1 Threshold-Based Report
+
+Retrieves student marks records that satisfy the specified minimum
+marks.
 
 ```text
 GET /api/v1/marks/reports/threshold?minMarks=60
 ```
 
-### Subject-Wise Report
+This report helps identify students who have achieved a specified
+academic performance threshold.
 
-Retrieves academic records belonging to the specified subject.
-Subject matching is case-insensitive.
+### 14.2 Subject-Wise Report
+
+Retrieves academic records belonging to a particular subject.
 
 ```text
 GET /api/v1/marks/reports/subject?subject=Java
 ```
 
-### Top Scorers Report
+This report helps analyze student performance in individual
+academic subjects.
+
+### 14.3 Top Scorers Report
 
 Retrieves the highest-scoring academic records.
 
@@ -449,39 +503,40 @@ Retrieves the highest-scoring academic records.
 GET /api/v1/marks/reports/top?limit=3
 ```
 
-The top scorers report supports a limit between 1 and 1000.
-Records with equal marks are ordered by their internal ID.
+This report helps identify high-performing students based on their
+marks.
 
-## 15. Error Handling and Validation
+---
 
-The application implements centralized exception handling and input
-validation to maintain data accuracy and provide appropriate HTTP
+## 15. Exception Handling and Input Validation
+
+The application uses input validation and centralized exception
+handling to maintain data accuracy and provide appropriate HTTP
 responses.
 
-| Status Code | Description |
-|-------------|-------------|
+| HTTP Status Code | Description |
+|------------------|-------------|
 | 200 OK | Successful retrieval or update |
 | 201 Created | Record created successfully |
 | 204 No Content | Record deleted successfully |
 | 400 Bad Request | Invalid input or validation failure |
 | 404 Not Found | Requested record does not exist |
 
-Validation includes:
+The validation mechanism ensures that:
 
-- Mandatory student details.
-- Valid student names.
-- Marks within the range of 0 to 100.
-- Valid examination dates.
-- Valid subject information.
-- Handling of nonexistent record IDs.
+- Student details are not left empty.
+- Marks are within the range of 0 to 100.
+- Student names contain valid characters.
+- Examination dates are valid.
+- Subject information is provided.
+- Invalid record IDs are handled appropriately.
 
-The dashboard uses 40 marks as an illustrative passing threshold.
-Grade bands are illustrative academic rules.
+---
 
 ## 16. Database Verification
 
-To verify that student marks records are stored in the MySQL database,
-execute the following queries in MySQL Workbench:
+The MySQL database can be verified by executing the following SQL
+commands in MySQL Workbench:
 
 ```sql
 USE student_marks_db;
@@ -489,223 +544,191 @@ USE student_marks_db;
 SELECT * FROM StudentMarks;
 ```
 
-The query displays the stored academic records, including StudentID,
-USN, student name, subject, marks, and examination date.
+### Threshold-Based Database Query
 
-Database persistence can be verified by adding or updating a record
-through the application, refreshing the browser, and executing the
-SELECT query.
+```sql
+SELECT * FROM StudentMarks
+WHERE Marks >= 60;
+```
 
-## 17. Project Output Screenshots
+### Subject-Wise Database Query
 
-The following screenshots are included as reference evidence of the
-application interface and functionality.
+```sql
+SELECT * FROM StudentMarks
+WHERE Subject = 'Java';
+```
 
-Note: The supplied screenshots belong to the original project edition.
-They should be replaced with verified screenshots of the current
-application before final submission.
+### Top Scorers Database Query
 
-### 17.1 Main Dashboard
+```sql
+SELECT * FROM StudentMarks
+ORDER BY Marks DESC
+LIMIT 3;
+```
 
-Displays the main application interface, academic statistics, and
-student marks records.
+### Average Marks Query
 
-![Main Dashboard](<img width="1860" height="970" alt="dashboard" src="https://github.com/user-attachments/assets/9e876eab-229a-4d2f-902f-3e1020668785" />)
+```sql
+SELECT AVG(Marks) AS AverageMarks
+FROM StudentMarks;
+```
 
-### 17.2 Add Student Record
+### Highest Marks Query
 
-Demonstrates the student marks entry functionality.
+```sql
+SELECT MAX(Marks) AS HighestMarks
+FROM StudentMarks;
+```
 
-![Add Student](docs/screenshots/add-student.png)
+These queries help verify database connectivity, persistent storage,
+academic records, and report generation.
 
-### 17.3 Edit Student Record
+---
 
-Demonstrates modification of existing academic records.
+## 17. Application Testing
 
-![Edit Student](docs/screenshots/edit-student.png)
-
-### 17.4 Delete Student Record
-
-Demonstrates deletion of student marks records.
-
-![Delete Student](docs/screenshots/delete-student.png)
-
-### 17.5 Threshold-Based Report
-
-Displays records satisfying the specified minimum marks.
-
-![Threshold Report](docs/screenshots/threshold-report.png)
-
-### 17.6 Subject-Wise Report
-
-Displays academic records filtered according to the selected subject.
-
-![Subject Report](docs/screenshots/subject-report.png)
-
-### 17.7 Top Scorers Report
-
-Displays the highest-scoring academic records.
-
-![Top Scorers](docs/screenshots/top-scorers.png)
-
-### 17.8 Academic Analytics
-
-Displays graphical representations of academic performance.
-
-![Academic Analytics](docs/screenshots/analytics.png)
-
-### 17.9 Input Validation
-
-Demonstrates validation of incorrect or incomplete input.
-
-![Input Validation](docs/screenshots/validation.png)
-
-### 17.10 MySQL Database Output
-
-Displays student marks records stored in the MySQL database.
-
-![MySQL Database](docs/screenshots/mysql-database.png)
-
-## 18. Application Testing
-
-The following test cases are provided to verify application
-functionality.
+The following test cases are designed to verify the functionality
+and reliability of the application.
 
 | Test Case | Expected Result |
 |-----------|-----------------|
 | Add valid student record | Record created successfully |
-| Retrieve all records | Student marks records displayed |
+| Retrieve all records | Student records displayed |
 | Update existing record | Record updated successfully |
 | Delete existing record | Record removed successfully |
 | Enter marks above 100 | Validation error displayed |
-| Enter marks below 0 | Validation error displayed |
+| Enter negative marks | Validation error displayed |
 | Submit empty mandatory fields | Validation error displayed |
 | Enter a future examination date | Validation error displayed |
 | Request nonexistent record | 404 Not Found |
 | Generate threshold report | Matching records displayed |
-| Generate subject report | Subject-specific records displayed |
+| Generate subject-wise report | Subject-specific records displayed |
 | Generate top scorers report | Highest-scoring records displayed |
-| Refresh after adding a record | Database record remains available |
-| Export CSV | Matching records exported |
+| Refresh the application | Stored records remain available |
+| Export CSV | Academic records exported |
 
-Additional REST API test requests are available in api-tests.http.
+Additional REST API test requests are provided in the
+`api-tests.http` file.
 
-The expected results must be verified through actual application
-execution.
+---
 
-## 19. GitHub Repository Management
+## 18. GitHub Upload and Documentation
 
-The project is organized to maintain a clean and structured GitHub
-repository containing source code, database scripts, configuration
-files, documentation, and execution screenshots.
+The Student Marks Management System is organized into a clean and
+well-structured repository containing the complete Spring Boot
+source code, frontend implementation, MySQL database scripts,
+configuration files, and comprehensive project documentation.
 
-The .gitignore file excludes unnecessary build artifacts, temporary
-files, and sensitive local configuration files.
+The README.md provides detailed information about the project
+overview, objectives, technologies used, system architecture,
+installation procedures, database configuration, application
+execution, REST API endpoints, and testing procedures.
 
-Database passwords must not be committed to GitHub.
+The application.properties file uses environment variables for
+secure database connectivity. The .gitignore file excludes
+unnecessary build artifacts, temporary files, and sensitive
+configuration files.
 
-### Recommended Git Commit History
+Meaningful Git commits support proper version control, project
+maintainability, and development tracking.
+
+Live application execution, database records, and report outputs
+can be documented through execution screenshots provided at the
+end of this README.
+
+### Recommended Commit History
 
 | Commit | Description |
 |--------|-------------|
-| Commit 1 | Add Spring Boot backend and MySQL database schema |
-| Commit 2 | Implement frontend dashboard and academic reports |
-| Commit 3 | Add project documentation and API test requests |
-| Commit 4 | Add verified execution and database screenshots |
+| Commit 1 | Initial project setup and Maven configuration |
+| Commit 2 | Implement Spring Boot backend and database connectivity |
+| Commit 3 | Implement student marks CRUD operations |
+| Commit 4 | Develop frontend dashboard and academic analytics |
+| Commit 5 | Implement report generation and input validation |
+| Commit 6 | Add README documentation and API testing instructions |
+| Commit 7 | Add verified execution and database output screenshots |
 
-### GitHub Upload Commands
+### Repository Management
 
-```bash
-git init -b main
+The following files and directories should be excluded from GitHub:
 
-git add .gitignore pom.xml src/main/java src/main/resources/application.properties database
-
-git commit -m "Add Spring Boot backend and MySQL database schema"
-
-git add src/main/resources/static
-
-git commit -m "Add frontend dashboard and academic reports"
-
-git add README.md VIVA.md api-tests.http GITHUB-SUBMISSION.md docs
-
-git commit -m "Add documentation, API tests and reference screenshots"
-
-git remote add origin https://github.com/YOUR_USERNAME/markspace-ultimate.git
-
-git push -u origin main
+```gitignore
+target/
+*.class
+*.log
+.env
+application-local.properties
+.idea/
 ```
 
-After verifying the current application and capturing live screenshots:
+Sensitive information such as database passwords should never be
+committed to the repository.
 
-```bash
-git add docs/screenshots README.md
+---
 
-git commit -m "Add verified execution and database screenshots"
-
-git push
-```
-
-## 20. Troubleshooting
+## 19. Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| MySQL access denied | Verify DB_USER and DB_PASSWORD |
+| MySQL access denied | Verify database username and password |
 | Database connection failure | Ensure MySQL Server is running |
-| Schema validation failure | Verify the database schema and migration |
+| Schema validation failure | Verify the database and table structure |
 | Port 8080 already in use | Stop the conflicting application |
 | Maven command not recognized | Install Maven and configure PATH |
 | Bootstrap styles not loading | Verify internet connectivity |
-| Application fails to start | Verify Java version and database configuration |
+| Application fails to start | Verify Java and database configuration |
+| API returns 404 | Verify the endpoint and StudentID |
 
-## 21. Future Enhancements
+---
+
+## 20. Future Enhancements
 
 The following features can be considered for future development:
 
 - Administrator and student authentication.
 - Role-based access control.
-- Separate student profile management.
-- Semester-wise performance tracking.
+- Student profile management.
+- Semester-wise academic performance tracking.
 - PDF report generation.
 - Automated email notifications.
 - Cloud deployment.
 - Automated unit and integration testing.
 - Advanced academic performance analysis.
-
-## 22. Conclusion
-
-MarkSpace Ultimate – Student Marks Management System demonstrates
-the integration of Spring Boot, RESTful APIs, MySQL database
-management, and modern frontend development.
-
-The application provides student marks management, CRUD operations,
-input validation, report generation, and interactive academic
-analytics through a responsive dashboard.
-
-The layered architecture, environment-based database configuration,
-structured source code, and comprehensive documentation support
-maintainability and reproducibility.
-
-A clean GitHub repository, meaningful commit history, and verified
-application and database screenshots ensure proper version control
-and effective project presentation.
-
-## 23. Author Details
-
-- Student Name: YOUR_NAME
-- USN: YOUR_USN
-- Department: YOUR_DEPARTMENT
-- College: YOUR_COLLEGE
-- Project Title: MarkSpace Ultimate – Student Marks Management System
-
-## 24. GitHub Repository
-
-https://github.com/YOUR_USERNAME/markspace-ultimate
+- Mobile application integration.
 
 ---
 
-**MarkSpace Ultimate – Student Marks Management System**
+## 21. Conclusion
 
-Developed using Java, Spring Boot, MySQL, and modern web technologies.
+The MarkSpace Ultimate – Student Marks Management System demonstrates
+the successful integration of Java, Spring Boot, RESTful APIs,
+MySQL database management, and modern frontend technologies.
+
+The application provides an efficient platform for managing student
+academic records, performing CRUD operations, generating reports,
+validating user input, and visualizing academic performance.
+
+The layered architecture, structured source code, environment-based
+database configuration, and comprehensive documentation support
+project maintainability, security, and reproducibility.
+
+The project demonstrates practical knowledge of full-stack
+application development, database management, REST API
+implementation, and GitHub-based version control.
+
+---
+
+### GitHub Profile
+
+https://github.com/harshithapatilmv
+
+### GitHub Repository
+
+[Student Mark Management System](https://github.com/harshithapatilmv/Student-Mark-Management-System)
+
+---
+
+## 23. Execution Screenshots and Output Results
 
 
 

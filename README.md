@@ -732,7 +732,52 @@ https://github.com/harshithapatilmv
 
 
 
+##output : 1
 
 <img width="1860" height="970" alt="dashboard" src="https://github.com/user-attachments/assets/9e876eab-229a-4d2f-902f-3e1020668785" />
+
+##output : 2
+
 <img width="1836" height="967" alt="Add record" src="https://github.com/user-attachments/assets/220b666a-ba04-420f-8e32-29868e7897d6" />
+
+##output : 3
+
 <img width="1836" height="962" alt="reports" src="https://github.com/user-attachments/assets/af287950-71b8-420c-bd47-f798d3af54e9" />
+
+##output : 4
+
+<img width="1512" height="862" alt="student records" src="https://github.com/user-attachments/assets/b070aaaa-b29a-4435-96a5-89c72e39d86c" />
+
+##output : 5
+
+<img width="1837" height="881" alt="Delete records" src="https://github.com/user-attachments/assets/5351777d-e858-4e44-aafd-f36ab7c54079" />
+
+##output : 6
+
+<img width="1905" height="700" alt="student report card" src="https://github.com/user-attachments/assets/b7a90950-19c0-462a-bb30-56c868996db3" />
+
+
+##output : 7
+
+<img width="1027" height="772" alt="Edit records" src="https://github.com/user-attachments/assets/695a6031-bdbb-419b-890d-2c1a2e23cef4" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
